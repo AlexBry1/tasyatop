@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Для Таси</title>
+    <style>
+        :root {
+            --primary-color: #ff8fa3; /* Нежный розовый */
+            --secondary-color: #ffb3c1;
+            --text-color: #5d5d5d;
+            --bg-start: #fff5f7;
+            --bg-end: #ffe0e6;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--bg-start) 0%, var(--bg-end) 100%);
+            color: var(--text-color);
+            overflow-x: hidden; /* Чтобы сердечки не создавали полосу прокрутки */
+        }
+
+        /* --- Эффект падающих сердечек --- */
+        .heart-fall {
+            position: fixed;
+            top: -10vh;
+            color: rgba(255, 143, 163, 0.3); /* Полупрозрачные */
+            font-size: 1.5rem;
+            animation: fall linear infinite;
+            z-index: -1; /* Фон */
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(360deg); }
+        }
+
+        /* --- Основной контент --- */
+        header {
+            text-align: center;
+            margin-top: 80px;
+            margin-bottom: 50px;
+            z-index: 1;
+        }
+
+        h1 {
+            color: var(--primary-color);
+            font-size: 3rem;
+            font-weight: 300;
+            letter-spacing: -1px;
+            margin: 0;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        /* --- Блок генератора (Glassmorphism) --- */
+        .generator-section {
+            background: rgba(255, 255, 255, 0.6); /* Полупрозрачный белый */
+            backdrop-filter: blur(10px); /* Размытие фона */
+            -webkit-backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(255, 143, 163, 0.2);
+            max-width: 550px;
+            width: 90%;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            z-index: 1;
+            box-sizing: border-box;
+        }
+
+        #compliment-text {
+            font-size: 1.4rem;
+            line-height: 1.6;
+            min-height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 30px;
+            font-weight: 400;
+            color: #4a4a4a;
+            transition: opacity 0.4s ease;
+        }
+
+        /* --- Красивая кнопка --- */
+        .btn-magic {
+            background: linear-gradient(45deg, var(--primary-color), #ff758f);
+            color: white;
+            border: none;
+            padding: 18px 40px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(255, 117, 143, 0.4);
+            outline: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Пульсирующая тень для кнопки */
+        .btn-magic::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            border-radius: 50px;
+            box-shadow: 0 0 0 0 rgba(255, 117, 143, 0.7);
+            animation: pulse 2s infinite;
+            z-index: -1;
+        }
+
+        .btn-magic:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 8px 25px rgba(255, 117, 143, 0.5);
+        }
+
+        .btn-magic:active {
+            transform: translateY(1px) scale(0.98);
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(255, 117, 143, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(255, 117, 143, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 117, 143, 0); }
+        }
+
+        /* --- Футер --- */
+        footer {
+            margin-top: auto;
+            padding: 40px;
+            text-align: center;
+            font-weight: 300;
+            font-size: 0.9rem;
+            color: rgba(93, 93, 93, 0.7);
+            z-index: 1;
+        }
+
+        footer strong {
+            color: var(--primary-color);
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Скрипт для создания падающих сердечек -->
+    <script>
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart-fall');
+            heart.innerText = '❤';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 3 + 2 + 's'; // Скорость падения
+            heart.style.opacity = Math.random() * 0.5 + 0.2; // Разная прозрачность
+            heart.style.fontSize = Math.random() * 1 + 1 + 'rem'; // Разный размер
+            
+            document.body.appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 5000); // Удалять сердечко после падения
+        }
+        setInterval(createHeart, 300); // Как часто создавать новое
+    </script>
+
+    <header>
+        <h1>Тася, ты особенная</h1>
+    </header>
+
+    <div class="generator-section">
+        <div id="compliment-text">Нажми на кнопку, чтобы узнать секрет... ✨</div>
+        <button class="btn-magic" onclick="generateCompliment()">Узнать кое-что важное</button>
+    </div>
+
+    <footer>
+        С любовью, твой <strong>Алексей Брызгунов</strong>
+    </footer>
+
+    <script>
+        const compliments = [
+            "Тася, твоя улыбка делает этот мир намного ярче.",
+            "Ты — самое прекрасное, что случилось со мной.",
+            "Твой голос — мой самый любимый звук на свете.",
+            "Рядом с тобой я чувствую себя по-настоящему счастливым.",
+            "Ты невероятно умная и талантливая, я восхищаюсь тобой.",
+            "Твоя доброта и искренность — это то, что я ценю больше всего.",
+            "Ты вдохновляешь меня быть лучше каждый день.",
+            "Я обожаю твоё чувство юмора и твой смех! ❤️",
+            "Спасибо тебе за то, что ты просто есть.",
+            "Ты — моя самая главная поддержка и вдохновение.",
+            "Для меня нет никого прекраснее тебя."
+        ];
+
+        function generateCompliment() {
+            const textElement = document.getElementById('compliment-text');
+            textElement.style.opacity = 0;
+
+            setTimeout(() => {
+                const randomIndex = Math.floor(Math.random() * compliments.length);
+                textElement.innerText = compliments[randomIndex];
+                textElement.style.opacity = 1;
+            }, 400);
+        }
+    </script>
+</body>
+</html>
